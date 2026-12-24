@@ -63,7 +63,7 @@ contract CapBalanceTest is TestHelper, MultiFlowPump {
         reserves[0] = 101;
         reserves[1] = 102;
 
-        uint256[] memory cappedReserves = _capReserves(
+        (, uint256[] memory cappedReserves) = _capReserves(
             address(_well),
             lastReserves,
             reserves,
@@ -82,7 +82,7 @@ contract CapBalanceTest is TestHelper, MultiFlowPump {
         reserves[0] = 980;
         reserves[1] = 1031;
 
-        uint256[] memory cappedReserves = _capReserves(
+        (, uint256[] memory cappedReserves) = _capReserves(
             address(_well),
             lastReserves,
             reserves,
@@ -101,7 +101,7 @@ contract CapBalanceTest is TestHelper, MultiFlowPump {
         reserves[0] = 979;
         reserves[1] = 1029;
 
-        uint256[] memory cappedReserves = _capReserves(
+        (, uint256[] memory cappedReserves) = _capReserves(
             address(_well),
             lastReserves,
             reserves,
@@ -130,7 +130,7 @@ contract CapBalanceTest is TestHelper, MultiFlowPump {
             Math.min(MAX_RESERVE, reserves[0] * MultiFlowPump.CAP_PRECISION)
         );
 
-        uint256[] memory cappedReserves = _capReserves(
+        (, uint256[] memory cappedReserves) = _capReserves(
             address(_well),
             lastReserves,
             reserves,
@@ -214,7 +214,7 @@ contract CapBalanceTest is TestHelper, MultiFlowPump {
         // TODO: Increase bound!!!
         capExponent = bound(capExponent, 1, 10_000);
 
-        uint256[] memory cappedReserves = _capReserves(address(_well), lastReserves, reserves, capExponent, crp);
+        (, uint256[] memory cappedReserves) = _capReserves(address(_well), lastReserves, reserves, capExponent, crp);
 
         assertNotEq(cappedReserves[0], 0);
         assertNotEq(cappedReserves[1], 0);

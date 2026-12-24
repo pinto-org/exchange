@@ -94,7 +94,7 @@ contract PumpFuzzTest is TestHelper, MultiFlowPump {
         (,, CapReservesParameters memory crp) = abi.decode(data, (uint256, uint256, CapReservesParameters));
         if (timeIncrease > 0) {
             uint256 capExponent = (timeIncrease - 1) / capInterval + 1;
-            expectedCappedReserves = _capReserves(address(mWell), expectedCappedReserves, _reserves, capExponent, crp);
+            (, expectedCappedReserves) = _capReserves(address(mWell), expectedCappedReserves, _reserves, capExponent, crp);
         }
 
         for (uint256 i; i < n; ++i) {
