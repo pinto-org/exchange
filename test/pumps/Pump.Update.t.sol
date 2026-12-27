@@ -357,7 +357,7 @@ contract PumpUpdateTest is TestHelper, MultiFlowPump {
      * (ConstantProduct2 divides by a reserve of 0): it reports the failure and returns a copy of the last reserves.
      * It used to treat the failed rate as infinite and return the current reserves uncapped.
      */
-    function test_internal_capRates() public view {
+    function test_internal_capRates() public {
         uint256[] memory lastReserves = new uint256[](2);
         uint256[] memory reserves = new uint256[](2);
         bytes16[][] memory maxRateChanges = new bytes16[][](2);
@@ -403,7 +403,7 @@ contract PumpUpdateTest is TestHelper, MultiFlowPump {
      * at the capped LP token supply (`calcLPTokenUnderlying` divides by an LP token supply of 0): it reports the
      * failure and returns a copy of the last reserves. It used to return reserves of 0, which reset the Pump.
      */
-    function test_internal_capLpTokenSupply() public view {
+    function test_internal_capLpTokenSupply() public {
         uint256[] memory lastReserves = new uint256[](2);
         lastReserves[0] = 1e6;
         lastReserves[1] = 1e6;
