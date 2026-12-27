@@ -24,12 +24,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Install Foundry
-        uses: onbjerg/foundry-toolchain@v1
+        uses: foundry-rs/foundry-toolchain@v1
         with:
-          version: nightly
-
-      - name: Install dependencies
-        run: forge install
+          version: stable
 
       - name: Check contract sizes
         run: forge build --sizes
